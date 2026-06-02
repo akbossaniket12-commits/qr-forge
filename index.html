@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Forge</title>
+    <meta name="theme-color" content="#111827" />
+    <meta
+      name="description"
+      content="Create custom QR codes for links, text, phone numbers, Wi-Fi, email, and WhatsApp."
+    />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="auth-screen" id="authScreen" aria-label="Login">
+      <div class="auth-card">
+        <div class="brand-mark auth-brand" aria-hidden="true">QR</div>
+        <p class="eyebrow">Secure access</p>
+        <h1>Login to QR Forge</h1>
+        <p class="auth-copy">Use your email address or phone number to unlock your saved QR history.</p>
+
+        <form id="loginForm" class="auth-form" autocomplete="on">
+          <label class="field-group" for="loginIdentity">
+            Email or phone number
+            <input
+              id="loginIdentity"
+              type="text"
+              placeholder="name@example.com or +91 98765 43210"
+              autocomplete="username"
+              required
+            />
+          </label>
+          <button class="primary-button auth-button" type="submit">Send OTP</button>
+        </form>
+
+        <form id="otpForm" class="auth-form otp-form" autocomplete="one-time-code" hidden>
+          <label class="field-group" for="otpInput">
+            Enter OTP
+            <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="6 digit code" required />
+          </label>
+          <div class="demo-otp">
+            <span>Demo OTP</span>
+            <strong id="demoOtp">000000</strong>
+          </div>
+          <div class="auth-actions">
+            <button class="primary-button auth-button" type="submit">Verify account</button>
+            <button class="small-button" id="changeIdentity" type="button">Change</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <main class="app-shell">
+      <nav class="topbar" aria-label="App">
+        <div class="brand-mark" aria-hidden="true">QR</div>
+        <div>
+          <strong>QR Forge</strong>
+          <span>Studio</span>
+        </div>
+        <div class="account-chip" id="accountChip" hidden>
+          <span id="accountName"></span>
+          <button id="logoutButton" type="button">Logout</button>
+        </div>
+        <button class="install-button" id="installButton" type="button" hidden>Install</button>
+      </nav>
+
+      <section class="workspace" aria-label="QR code generator">
+        <div class="panel controls">
+          <header class="app-header">
+            <div>
+              <p class="eyebrow">Generator</p>
+              <h1>Custom QR code</h1>
+            </div>
+            <button class="icon-button" id="resetButton" type="button" title="Reset form" aria-label="Reset form">
+              <span aria-hidden="true">R</span>
+            </button>
+          </header>
+
+          <div class="type-rail" id="typeRail" aria-label="QR type shortcuts"></div>
+
+          <div class="field-group">
+            <label for="qrType">QR type</label>
+            <select id="qrType">
+              <option value="url">Website link</option>
+              <option value="text">Plain text</option>
+              <option value="phone">Phone number</option>
+              <option value="wifi">Wi-Fi network</option>
+              <option value="email">Email</option>
+              <option value="whatsapp">WhatsApp message</option>
+            </select>
+          </div>
+
+          <form id="qrForm" class="dynamic-form" autocomplete="off"></form>
+
+          <div class="settings-grid">
+            <div class="field-group">
+              <label for="qrSize">Size</label>
+              <input id="qrSize" type="range" min="180" max="720" step="20" value="360" />
+              <output id="sizeOutput" for="qrSize">360 px</output>
+            </div>
+            <div class="field-group">
+              <label for="foreground">Color</label>
+              <input id="foreground" type="color" value="#132238" />
+            </div>
+            <div class="field-group">
+              <label for="background">Background</label>
+              <input id="background" type="color" value="#ffffff" />
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div>
+              <span>Format</span>
+              <strong id="formatMetric">URL</strong>
+            </div>
+            <div>
+              <span>Data</span>
+              <strong id="dataMetric">0 chars</strong>
+            </div>
+            <div>
+              <span>Saved</span>
+              <strong id="savedMetric">0</strong>
+            </div>
+          </div>
+
+          <div class="payload-box">
+            <div>
+              <span>QR data</span>
+              <code id="payloadPreview"></code>
+            </div>
+            <button class="small-button" id="copyPayload" type="button">Copy</button>
+          </div>
+        </div>
+
+        <div class="panel preview-panel">
+          <div class="preview-toolbar">
+            <div>
+              <p class="eyebrow">Preview</p>
+              <h2 id="previewTitle">Website link</h2>
+            </div>
+            <span id="statusBadge" class="status-badge">Ready</span>
+          </div>
+
+          <div class="qr-stage">
+            <div class="phone-frame">
+              <img id="qrImage" alt="Generated QR code" />
+            </div>
+          </div>
+
+          <div class="preview-meta">
+            <span id="dateStamp"></span>
+            <span>PNG export</span>
+          </div>
+
+          <div class="actions">
+            <a class="primary-button" id="downloadButton" href="#" download="qr-code.png">Download PNG</a>
+            <button class="secondary-button" id="saveButton" type="button">Save to history</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="history-section" aria-label="Saved QR codes">
+        <div class="history-header">
+          <div>
+            <p class="eyebrow">Recent</p>
+            <h2>Saved QR codes</h2>
+          </div>
+          <button class="small-button danger" id="clearHistory" type="button">Clear</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

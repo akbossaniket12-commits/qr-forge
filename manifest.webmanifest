@@ -1,0 +1,32 @@
+{
+  "name": "QR Forge",
+  "short_name": "QR Forge",
+  "description": "Create custom QR codes for links, text, phone numbers, Wi-Fi, email, and WhatsApp.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf2f7",
+  "theme_color": "#111827",
+  "orientation": "portrait-primary",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Create Wi-Fi QR",
+      "short_name": "Wi-Fi QR",
+      "url": "./index.html?type=wifi"
+    },
+    {
+      "name": "Create Website QR",
+      "short_name": "Link QR",
+      "url": "./index.html?type=url"
+    }
+  ]
+}
